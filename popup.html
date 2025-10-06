@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Text Selection Popup</title>
+<style>
+  #popup {
+    display: none;
+    position: absolute;
+    background: #333;
+    color: #fff;
+    padding: 6px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    z-index: 99999;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  }
+  #popup button {
+    background: none;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    margin: 0 6px;
+    font-size: 14px;
+  }
+  #popup button:hover {
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+
+<p>Select any text on this page to see the popup appear.</p>
+<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque pretium felis eu velit dictum, a vulputate elit facilisis.</p>
+
+<div id="popup">
+  <button onclick="askDobby()">Ask Dobby</button>
+  <button onclick="copyText()">Copy</button>
+</div>
+
+<script>
+  document.addEventListener('mouseup', function(event) {
+    const selectedText = window.getSelection().toString().trim();
+    const popup = document.getElementById('popup');
+    if (selectedText.length > 0) {
+      const range = window.getSelection().getRangeAt(0);
+      const rect = range.getBoundingClientRect();
+      popup.style.top = (window.scrollY + rect.bottom + 5) + 'px';
+      popup.style.left = (window.scrollX + rect.left) + 'px';
+      popup.style.display = 'block';
+    } else {
+      popup.style.display = 'none';
+    }
+  });
+
+  // Hide popup if clicking outside
+  document.addEventListener('click', function(event) {
+    if (!document.getElementById('popup').contains(event.target)) {
+      document.getElementById('popup').style.display = 'none';
+    }
+  });
+
+  function askDobby() {
+    const text = window.getSelection().toString().trim();
+    alert('Ask Dobby: ' + text);
+    document.getElementById('popup').style.display = 'none';
+  }
+
+  function copyText() {
+    const text = window.getSelection().toString().trim();
+    navigator.clipboard.writeText(text).then(() => {
+      alert('Copied: ' + text);
+      document.getElementById('popup').style.display = 'none';
+    });
+  }
+</script>
+
+</body>
+</html>

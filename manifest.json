@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Dobby AI Helper",
+  "version": "1.0",
+  "description": "Use Dobby-Unhinged-Llama-3.3-70B to summarize, rewrite, translate, analyze, and reply on selected text.",
+  "permissions": ["contextMenus", "scripting", "activeTab", "storage"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}
